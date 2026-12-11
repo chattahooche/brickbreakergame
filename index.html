@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#160f28" />
+    <meta
+      name="description"
+      content="Monster Mash Breakout — a fast, playful brick-breaker game with waves, bosses, and power-ups."
+    />
+    <title>Monster Mash Breakout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">☄</span>
+          <div>
+            <p class="eyebrow">THE DUNGEON IS OPEN</p>
+            <h1>Monster Mash <span>Breakout</span></h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="muteButton" type="button" aria-label="Mute sound" title="Mute sound">♪</button>
+          <button class="pause-button" id="pauseButton" type="button">Pause <kbd>P</kbd></button>
+        </div>
+      </header>
+
+      <section class="hud" aria-label="Game status">
+        <div class="stat"><span>Score</span><strong id="score">000000</strong></div>
+        <div class="stat"><span>Best</span><strong id="best">000000</strong></div>
+        <div class="wave-stat">
+          <span id="waveLabel">Wave 1</span>
+          <div class="wave-track"><div id="waveProgress"></div></div>
+        </div>
+        <div class="lives" aria-label="Lives">
+          <span>Lives</span>
+          <div id="livesDisplay"></div>
+        </div>
+      </section>
+
+      <section class="arena-wrap">
+        <canvas id="gameCanvas" width="960" height="600" aria-label="Monster brick breaker game"></canvas>
+
+        <div class="screen active" id="startScreen">
+          <div class="start-monster" aria-hidden="true">
+            <span class="horn left"></span><span class="horn right"></span>
+            <span class="eye left"></span><span class="eye right"></span>
+            <span class="mouth">▾▾▾</span>
+          </div>
+          <p class="kicker">READY YOUR ORB</p>
+          <h2>Break the <span>Beasts</span></h2>
+          <p>Smash every monster, catch enchanted drops, and survive the dungeon boss.</p>
+          <button class="primary-button" id="startButton" type="button">Enter the dungeon <span>→</span></button>
+          <div class="controls">
+            <span><kbd>←</kbd><kbd>→</kbd> Move</span>
+            <span><kbd>Space</kbd> Launch</span>
+            <span class="desktop-control">or use mouse / touch</span>
+          </div>
+        </div>
+
+        <div class="screen compact" id="pauseScreen">
+          <p class="kicker">TIME IS FROZEN</p>
+          <h2>Paused</h2>
+          <p>The monsters are pretending not to be nervous.</p>
+          <button class="primary-button" id="resumeButton" type="button">Keep smashing <span>→</span></button>
+        </div>
+
+        <div class="screen compact" id="gameOverScreen">
+          <p class="kicker">THE DUNGEON WON</p>
+          <h2>Game <span>Over</span></h2>
+          <p>You scored <strong id="finalScore">0</strong> and reached wave <strong id="finalWave">1</strong>.</p>
+          <button class="primary-button" id="restartButton" type="button">Try again <span>↻</span></button>
+        </div>
+
+        <div class="screen compact" id="waveScreen">
+          <p class="kicker">DUNGEON CLEARED</p>
+          <h2 id="nextWaveTitle">Wave 2</h2>
+          <p id="nextWaveCopy">Meaner monsters are crawling out of the dark…</p>
+        </div>
+
+        <div class="toast" id="toast" aria-live="polite"></div>
+      </section>
+
+      <footer>
+        <p><span class="dot purple"></span> Move with arrows, A/D, mouse or touch</p>
+        <p><span class="dot pink"></span> Press Space or tap to launch</p>
+        <p class="tip" id="tip">Tip: Hit monsters without dropping the ball to build your combo.</p>
+      </footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
